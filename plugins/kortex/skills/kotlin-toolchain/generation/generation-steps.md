@@ -1,59 +1,41 @@
 # Kotlin Toolchain Skill Generation
 
-This file records the current `v0.14.1` snapshot and how to regenerate it. The skill ships one release snapshot;
+This file records the current `v0.15.0` snapshot and how to regenerate it. The skill ships one release snapshot;
 Git history retains previous generations.
 
 ## Sources
 
-Generated on 2026-11-20 from the release published on 2026-11-19.
+Generated on 2026-12-11 from the release published on 2026-12-09.
 
 - Repository: `https://github.com/JetBrains/kotlin-toolchain`
-- Tag: `v0.14.1`
-- SHA: `f53674bce744f0b5e9ff235110dcc1d565d2c114`
-- Upstream `main` observed at `df3992adf0ec18811cde7a0a7546e0a933fc6e1e`
-- [Release notes](https://github.com/JetBrains/kotlin-toolchain/releases/tag/v0.14.1)
+- Tag: `v0.15.0`
+- SHA: `cfb9126615ffd3adedafb203fb58ed9edfd70a6f`
+- Upstream `main` observed at `a879037d97f124026d76ab285f97fedf72ea588b`
+- [Release notes](https://github.com/JetBrains/kotlin-toolchain/releases/tag/v0.15.0)
 
 ## Reproduce The Aggregate
 
 ```shell
-git clone --depth 1 --branch v0.14.1 --filter=blob:none --sparse \
+git clone --depth 1 --branch v0.15.0 --filter=blob:none --sparse \
   https://github.com/JetBrains/kotlin-toolchain.git <scratch>/upstream
 git -C <scratch>/upstream sparse-checkout set --skip-checks docs examples sources README.md
 bash plugins/kortex/skills/kotlin-toolchain/scripts/aggregate-upstream-docs.sh \
-  <scratch>/upstream v0.14.1 f53674bce744f0b5e9ff235110dcc1d565d2c114 \
-  plugins/kortex/skills/kotlin-toolchain/generation/upstream-docs-v0.14.1.md
+  <scratch>/upstream v0.15.0 cfb9126615ffd3adedafb203fb58ed9edfd70a6f \
+  plugins/kortex/skills/kotlin-toolchain/generation/upstream-docs-v0.15.0.md
 ```
 
 The generator aggregates Markdown files under `docs/src`, sorted by source path. It normalizes CR line endings,
 trailing horizontal whitespace, and final blank lines. Each document carries a source permalink.
 
-The aggregate contains **9,758 lines over 53 Markdown documents**. The observed `main` has the same `docs/src` tree.
-The only Markdown change since 0.14.0 is the landing page title. The previous aggregate is retained in Git history.
+The aggregate contains **9,778 lines over 53 Markdown documents**. Compared with 0.14.1, the provisioning
+guide and module reference changed. The observed upstream main also changes the module and Ktor references.
 
 ## Maintained Guidance
 
-- `SKILL.md` carries the operational base, trigger description, reference map, and defaults.
-- Topic references target `0.14.1`. The migration guide covers Android identity reversal, serialization deprecation,
-  empty test discovery, new project creation, download mirrors, Android desugaring, and publication changes.
-- Compiler/framework defaults are unchanged from `0.13.0`; desugaring adds an opt-in library default of `2.1.5`.
-- The raw aggregate preserves upstream text. Maintained guidance follows tagged source where Markdown lags:
-  Kotlin defaults, language/API version strings, and Wasm-JS testing. Source notes also clarify discovery versus
-  execution for empty tests, Android dependency variant preference, and IPA export options.
-- Publishing guidance now covers TestFlight, IPA packaging, signing subkeys, Maven Local's signing exemption,
-  generated sources, klib identity compatibility, and optional klibs.io notifications.
-- Codex sandbox caches, Heapy GitHub Actions, the local plugin catalog, and Native/Apple host notes retain their
-  independently dated provenance. Updating this snapshot does not certify third-party plugins against `0.14.1`.
-
-## Validation
-
-- Skill frontmatter/naming validation passed; maintained relative Markdown links resolve; `git diff --check` passed.
-- The aggregate was regenerated independently and compared byte-for-byte successfully.
-- The tagged launcher pins Azul Zulu 25.38.201. The release notes distinguish the CLI runtime update from
-  refreshing a JDK previously provisioned for a project.
-- Both fixture wrappers pin 0.14.1. On macOS arm64, the CLI reported `0.14.1 (f53674b, 2026-11-19)`,
-  listed `clean-shared-caches` in its help, and passed a JVM serialization round-trip test.
-- The 0.14.0 snapshot was exercised with JVM serialization, empty and skipped test discovery, and Android settings
-  fixtures. The 0.14.1 patch changes the launcher runtime and preserves those project defaults.
+- The [migration guide](../references/migrating-0.14-to-0.15.md) covers Kotlin 2.5.0, Android SDK 37.2, Apple
+  platform validation, and differences between the tagged Markdown and the shipped defaults.
+- The [local plugin catalog](../references/ktc-plugins.md) covers installer 0.4.0, producer metadata, and the
+  plugin release tags. Heapy integrations and runner details have independent release schedules.
 
 ## Update For A Future Release
 

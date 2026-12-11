@@ -1,11 +1,14 @@
 # Project Model
 
-Kotlin Toolchain `v0.14.1`.
+Kotlin Toolchain `v0.15.0`.
 
 ## Project And Modules
 
 A project is rooted at the directory holding `project.yaml`. A module is any directory holding `module.yaml`. Each
 module builds exactly one product.
+
+Module YAML is declarative. Use [templates](templates.md) for shared settings and [build plugins](plugins.md)
+for computed build steps. YAML has no loops, conditionals, or implicit Gradle or Maven lifecycle wiring.
 
 A single-module project needs no `project.yaml`. In a multi-module project, a `module.yaml` sitting in the project root
 is included implicitly and does not need to be listed.

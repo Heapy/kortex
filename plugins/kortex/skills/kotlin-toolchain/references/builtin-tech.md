@@ -1,6 +1,6 @@
 # Built-In Technologies
 
-Kotlin Toolchain `v0.14.1`. Prefer the short settings forms unless you need customization.
+Kotlin Toolchain `v0.15.0`. Prefer the short settings forms unless you need customization.
 
 ## Compose Multiplatform
 
@@ -14,7 +14,7 @@ Enabling it:
 - configures the Compose compiler plugin;
 - adds `org.jetbrains.compose.runtime:runtime` and `org.jetbrains.compose.components:components-resources`
   implicitly;
-- enables the `$compose.*` catalog for optional Compose modules, versioned by `settings.compose.version` (1.12.1).
+- enables the `$compose.*` catalog for optional Compose modules, versioned by `settings.compose.version` (1.13.0).
 
 Useful catalog entries: `$compose.foundation`, `$compose.material`, `$compose.ui`,
 `$compose.desktop.currentOs`, `$compose.hotReload.runtimeApi`.
@@ -49,7 +49,7 @@ resources as library API.
 
 ### Hot Reload
 
-`settings.compose.experimental.hotReload.version` defaults to 1.2.0. Run it from the CLI with
+`settings.compose.experimental.hotReload.version` defaults to 1.3.0. Run it from the CLI with
 `./kotlin run --compose-hot-reload`, or from the IDE, which needs the Kotlin Toolchain plugin and a module with a
 `jvm` target.
 
@@ -84,7 +84,7 @@ settings:
   kotlin:
     serialization:
       enabled: true
-      version: 1.11.0
+      version: 1.13.0
 
 dependencies:
   - $kotlin.serialization.json
@@ -102,7 +102,7 @@ settings:
 ```
 
 Applies the Ktor BOM (`applyBom: true` by default), contributes Ktor entries to a built-in library catalog at
-version 3.6.0, and adds the `io.ktor.development=true` system property when the app runs under `kotlin run`. The catalog
+version 3.6.2, and adds the `io.ktor.development=true` system property when the app runs under `kotlin run`. The catalog
 is aligned with the published `ktor-version-catalog`.
 
 ## Spring Boot
@@ -165,7 +165,7 @@ settings:
 | Attribute | Default |
 |---|---|
 | `enabled` | `false` |
-| `version` | 1.0.0-rc01 |
+| `version` | 1.0.0-rc02 |
 
 IDE support for the plugin ships in the Kotlin Toolchain IDEA plugin.
 
@@ -196,7 +196,7 @@ KSP2 only — processors must be KSP2-compatible. KSP1 is no longer part of KSP 
 settings:
   kotlin:
     ksp:
-      version: 2.3.12
+      version: 2.3.14
       processors:
         - androidx.room:room-compiler:2.7.0-alpha12
         - //my-processor          # a local jvm/lib module

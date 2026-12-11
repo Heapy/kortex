@@ -1,6 +1,6 @@
 # Native Hosts, Apple Platforms, And CI
 
-Compatibility snapshot checked **2026-11-02**, alongside KTC **0.13.0** (default Kotlin **2.4.20**).
+Host, runner, and tier snapshot checked **2026-11-02**, alongside KTC **0.13.0** (default Kotlin **2.4.20**).
 Recheck the sources below for the project's effective versions; runner labels and SDK availability change independently.
 
 ## Check Four Independent Constraints
@@ -47,13 +47,16 @@ Tier 3, deprecated, and removed are different states. Do not invent a removal ve
 `linuxArm64` is Tier 2, but has no out-of-the-box test runner in Kotlin's table.
 Its Gradle/IDE “Running tests” column is not a promise about KTC task support.
 
-KTC's [tagged product documentation](https://github.com/JetBrains/kotlin-toolchain/blob/v0.13.0/docs/src/reference/module.md#product)
+For KTC 0.15.0, Kotlin 2.5 rejects `macosX64`, `tvosX64`, and `watchosArm32`. For projects with an older
+compiler pin, consult the [version-specific diagnostics](https://github.com/JetBrains/kotlin-toolchain/blob/v0.15.0/sources/frontend/schema/src/org/jetbrains/amper/frontend/diagnostics/ApplePlatformsKotlinSupportFactory.kt).
+
+KTC’s [tagged product documentation](https://github.com/JetBrains/kotlin-toolchain/blob/v0.15.0/docs/src/reference/module.md#product)
 and this skill's [platform hierarchy](multiplatform.md) add separate constraints:
 
 - `ios/app` accepts `iosArm64` and `iosSimulatorArm64`; `iosX64` remains a `kmp/lib` option, with dependency limits
   (notably Compose). Prefer the ARM64 pair for new iOS projects.
 - `macos/app` defaults to `macosArm64`; do not silently restore deprecated Intel targets.
-- `watchosX64` is absent from the KTC 0.13 hierarchy. Its Kotlin deprecation does not make it a valid KTC platform.
+- `watchosX64` is absent from the KTC 0.15 hierarchy. Its Kotlin deprecation does not make it a valid KTC platform.
 - Do not invent `visionos*` leaf names because Xcode includes visionOS SDKs; check the pinned KTC platform model.
 
 For existing libraries, inspect consumers and publication promises before removing targets. For new CI matrices,

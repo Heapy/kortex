@@ -6,12 +6,11 @@ YAML project model, the `kotlin` CLI, supported product types, dependencies, mul
 local build plugins.
 
 The [local plugin catalog](references/ktc-plugins.md) describes Heapy's `ktc-plugins` source installer, producer
-descriptors, and the separately maintained formatting, BCV, Kover, Dokka, Jib, Application, Benchmark, Kotest,
-and SQLDelight integrations. The [GitHub Actions guide](references/github-actions.md) covers CI, publishing,
+descriptors, advisory `testedKtcVersions` metadata, and the 13 plugin releases for KTC 0.15.0. The [GitHub Actions guide](references/github-actions.md) covers CI, publishing,
 wrapper upgrades, and locked plugin restoration with `Heapy/setup-ktc-plugins`.
 
-The default skill is based on Kotlin Toolchain `v0.14.1` at
-`f53674bce744f0b5e9ff235110dcc1d565d2c114`. The [migration guide](references/migrating-0.13-to-0.14.md)
+The default skill is based on Kotlin Toolchain `v0.15.0` at
+`cfb9126615ffd3adedafb203fb58ed9edfd70a6f`. The [migration guide](references/migrating-0.14-to-0.15.md)
 covers upgrading an existing project to this release.
 
 ## Installation
@@ -57,7 +56,7 @@ handle projects whose pinned version differs from the default snapshot.
 
 | Path | Purpose |
 |---|---|
-| [`SKILL.md`](SKILL.md) | Current entry point and operational guidance for `v0.14.x` |
+| [`SKILL.md`](SKILL.md) | Current entry point and operational guidance for `v0.15.0` |
 | [`references/`](references/) | Detailed topic guides loaded only when a task needs them |
 | [`generation/`](generation/) | Current upstream documentation aggregate and regeneration notes |
 | [`scripts/aggregate-upstream-docs.sh`](scripts/aggregate-upstream-docs.sh) | Rebuilds a normalized aggregate from an upstream checkout |

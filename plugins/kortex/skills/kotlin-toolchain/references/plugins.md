@@ -1,11 +1,15 @@
 # Build Plugins
 
-Kotlin Toolchain `v0.14.1`. Plugins are local to a project; they cannot be consumed as Maven-published build
+Kotlin Toolchain `v0.15.0`. Plugins are local to a project; they cannot be consumed as Maven-published build
 dependencies (KTC-4871).
 
 Local sources can be shared through [Heapy's plugin installer and catalog](ktc-plugins.md), which describes
 `ktc-plugin.yaml` producer metadata, locked source installation, and available integrations. That installer leaves
 the module local to the consumer project; the `plugin.yaml` below remains the Toolchain task definition.
+
+For shared plugins, declare `testedKtcVersions` in the producer's `ktc-plugin.yaml` entry. Omit it when
+coverage is unknown. Use `./ktc-plugins validate` with installer 0.4.0 or later. Treat an unlisted version
+as a reason to run integration tests. At runtime, validate the artifact layout or state format you consume.
 
 ## Structure
 
@@ -25,6 +29,8 @@ pluginInfo:
   id: build-config          # optional, defaults to the module name
   settingsClass: com.example.BuildConfigSettings   # optional
 ```
+
+Keep the `org.jetbrains.amper.plugins` package in plugin API imports, including `TaskAction` and `Configurable`.
 
 `settingsClass` is the fully-qualified name of a `@Configurable` interface. It must be declared in the plugin's own
 `src`, not pulled from a dependency.

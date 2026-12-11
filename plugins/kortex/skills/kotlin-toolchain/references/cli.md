@@ -1,6 +1,6 @@
 # CLI, Wrapper, And Provisioning
 
-Kotlin Toolchain `v0.14.1`.
+Kotlin Toolchain `v0.15.0`.
 
 ## Getting The CLI
 
@@ -17,17 +17,7 @@ The script installs into `~/.local/bin` and updates `PATH`; restart the shell af
 
 The IntelliJ IDEA new-project wizard generates the wrapper. Creating a `module.yaml` in a blank project makes IDEA
 offer to add it. Since `0.13`, `kotlin update --create` creates missing wrappers without an interactive prompt;
-use `--target-version 0.14.1` to pin the release rather than selecting whatever is latest.
-
-## Refreshing Provisioned JDKs
-
-The 0.14.1 wrapper launches the CLI with Azul Zulu 25.38.201 (JDK 25.0.5.1+2), patched for CVE-2026-114938.
-Project builds can use separately provisioned JDKs. The toolchain caches the selected JDK indefinitely per
-project. Run `./kotlin clean` in the project to refresh the selection on the next build.
-
-For a machine-wide refresh, `./kotlin clean-shared-caches` also clears downloaded dependencies. To keep those
-dependencies, locate the shared cache via `./kotlin --help` under `--shared-cache-dir`, then remove only the
-cached JDK entries from both `download.cache` and `extract.cache`. [Upstream release notes](https://github.com/JetBrains/kotlin-toolchain/releases/tag/v0.14.1)
+use `--target-version 0.15.0` to pin the release rather than selecting whatever is latest.
 
 ## Project-Local Version Detection
 
@@ -54,7 +44,7 @@ Discover everything with `kotlin --help` and `kotlin <command> --help` rather th
 | `kotlin do <command>` | Run a custom command registered by a plugin |
 | `kotlin task :<module>:<task>@<pluginId>` | Run one task directly, for debugging plugins |
 | `kotlin show modules\|settings\|dependencies\|tasks\|checks\|commands` | Introspect the effective model |
-| `kotlin clean` | Remove build output and caches |
+| `kotlin clean` | Remove project build output and project caches |
 | `kotlin update [--target-version <version> \| --dev] [--create]` | Update/create wrappers and verify the selected distribution; latest stable by default |
 | `kotlin generate-completion <bash\|zsh\|fish>` | Emit a shell completion script |
 | `kotlin tool convert-project` | Convert a Maven reactor |
@@ -66,6 +56,9 @@ Discover everything with `kotlin --help` and `kotlin <command> --help` rather th
 is the fastest way to answer "what does this module actually build with".
 
 Tab completion covers command names, module names in `-m/--module`, and `do` command names.
+
+An explicit `build -m <module> --platform <platform>` selection that matches no build target exits with an error.
+For an iOS simulator or physical device, `kotlin run -m <app> --wait-for-debugger` starts the app suspended for debugger attachment.
 
 ### Publish Selection
 
@@ -104,6 +97,9 @@ filters match nothing. The error lists the applied filters. Discovered but skipp
 can still succeed. This is a discovery check in `test`, not a requirement that every module execute a test, and not
 a new empty-test rule for `check`.
 
+The 0.15.0 task scheduler limits concurrent CPU-intensive tasks, including module test JVMs, to the number
+of processors visible to the CLI plus one. The limit applies across tasks in one invocation.
+
 ### Compose Runs
 
 `kotlin run` automatically enables hot reload for eligible JVM Compose modules. Use `--no-compose-hot-reload` to
@@ -133,6 +129,13 @@ Relocate with `KOTLIN_CLI_BOOTSTRAP_CACHE_DIR`. XDG conventions are not honored 
 `KOTLIN_SHARED_CACHE_DIR` or `--shared-cache-dir`, which wins over the variable. The shared cache respects XDG on Linux.
 
 Provisioning is safe to run concurrently. Parallel CLI invocations do not disturb each other.
+
+### Remove old cache entries
+
+Preview machine-wide cleanup with `./kotlin clean --old --shared --dry-run`. Omit `--dry-run` to remove the listed
+entries. The default age is 30 days. Use `--older-than-days 60` with `--old` for a different threshold. Logs and
+telemetry use creation time, other entries use last access or modification. The active distributions are preserved
+during old-data cleanup. `clean --old` selects project logs and `clean --old --all` includes both scopes.
 
 ## Other Environment Variables
 
@@ -166,7 +169,7 @@ layout. Names and defaults are version-sensitive. A Maven repository override do
 | `KOTLIN_TOOLCHAIN_XCBEAUTIFY_DOWNLOAD_ROOT_URL` | xcbeautify release downloads |
 | `KOTLIN_TOOLCHAIN_JAEGER_DOWNLOAD_ROOT_URL` | Jaeger release downloads |
 
-For default URLs and appended paths, search `cli/provisioning.md` in the pinned aggregate. The installer script
+For default URLs and appended paths, see the [tagged provisioning guide](https://github.com/JetBrains/kotlin-toolchain/blob/v0.15.0/docs/src/cli/provisioning.md). The installer script
 self-updates in this release; that is separate from upgrading a project's pinned wrappers with `kotlin update`.
 
 ## JDK Provisioning

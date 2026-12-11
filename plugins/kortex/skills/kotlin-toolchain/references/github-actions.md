@@ -129,6 +129,8 @@ fine-grained PAT with read access to those repositories. Disable caching if the 
 not have access to private source archives. Use ordinary `pull_request` workflows for contributions, since the
 action executes the checked-out launcher.
 
+Use installer launchers 0.4.0 or later for plugins that declare `testedKtcVersions` and their lockfiles.
+
 [v1.0.0](https://github.com/Heapy/setup-ktc-plugins/releases/tag/v1.0.0) was integration-tested with installer
 **0.3.1** on Linux x64/ARM64 (glibc), macOS ARM64, and Windows x64. It requires Node.js 22+, Bash, Git, and curl;
 Windows launchers also use Windows PowerShell. The installer needs no JVM. Intel macOS, Windows ARM64, and

@@ -1,8 +1,12 @@
 # Dependencies And Repositories
 
-Kotlin Toolchain `v0.14.1`.
+Kotlin Toolchain `v0.15.0`.
 
-In `0.14`, resolution disambiguates Android debug/release variants carrying `BuildTypeAttr` by preferring release
+A KMP library distributed as a Kotlin Archive (`.kar.xz`) uses its usual Maven coordinates or catalog alias.
+The resolver reads the publication metadata and extracts the selected Native, JS, or Wasm klibs and resources.
+KAR consumption requires no module setting or packaging suffix.
+
+Since `0.14`, resolution disambiguates Android debug/release variants carrying `BuildTypeAttr` by preferring release
 when multiple variants otherwise match. The consumer's build type is not taken into account; do not invent a
 per-dependency YAML variant selector. Versionless catalog entries written with `group`/`name` now work with a BOM.
 

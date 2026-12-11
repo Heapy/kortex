@@ -1,6 +1,6 @@
 # Gradle Migration
 
-Kotlin Toolchain `v0.14.1`.
+Kotlin Toolchain `v0.15.0`.
 
 There is no `convert-project` equivalent for Gradle: build scripts are arbitrary code, so a faithful automatic
 translation is not definable. Migration is by hand, module by module. For Maven projects use the converter described in
@@ -27,7 +27,7 @@ root. Only `[versions]` and `[libraries]` are read — `[plugins]` does not appl
 ## Order Of Work
 
 1. Install the global Kotlin CLI if needed, then generate the wrappers with
-   `kotlin update --create --target-version 0.14.1`. Commit both `kotlin` and `kotlin.bat`.
+   `kotlin update --create --target-version 0.15.0`. Commit both `kotlin` and `kotlin.bat`.
 2. Write `project.yaml`. Each `include(":libs:lib1")` becomes a directory path entry, `libs/lib1`. A single-module
    project can skip the file, but still wants it for local plugin declarations.
 3. Turn every convention plugin into a `<name>.module-template.yaml`. Unconditional `subprojects { ... }`

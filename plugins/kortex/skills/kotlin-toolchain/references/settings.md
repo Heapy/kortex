@@ -1,35 +1,35 @@
 # Settings Reference
 
-Kotlin Toolchain `v0.14.1`. Always confirm against a real project with `./kotlin show settings -m <module>`.
+Kotlin Toolchain `v0.15.0`. Always confirm against a real project with `./kotlin show settings -m <module>`.
 
 `settings` configures the toolchains used to build the module. `test-settings` does the same for building and running
 its tests, and overrides `settings` where they overlap. Both accept `@platform` qualifiers.
 
 ## Defaults At A Glance
 
-| Setting | `0.14.1` |
+| Setting | `0.15.0` |
 | --- | --- |
 | Default JDK major version | 25 |
 | Minimum JDK to run the toolchain | 17 |
-| `settings.kotlin.version` | 2.4.20 |
+| `settings.kotlin.version` | 2.5.0 |
 | Minimum `settings.kotlin.version` | 2.2.20 |
-| `settings.android.compileSdk` | 37 |
+| `settings.android.compileSdk` | 37.2 |
 | `settings.android.minSdk` | 24 |
 | `settings.android.buildToolsVersion` | 37.0.0 |
-| `settings.compose.version` | 1.12.1 |
-| `settings.compose.experimental.hotReload.version` | 1.2.0 |
-| `settings.kotlin.serialization.version` | 1.11.0 |
-| `settings.kotlin.ksp.version` | 2.3.12 |
+| `settings.compose.version` | 1.13.0 |
+| `settings.compose.experimental.hotReload.version` | 1.3.0 |
+| `settings.kotlin.serialization.version` | 1.13.0 |
+| `settings.kotlin.ksp.version` | 2.3.14 |
 | `settings.kotlin.rpc.version` | 0.10.4 |
-| `settings.kotlin.dataframe.version` | 1.0.0-rc01 |
+| `settings.kotlin.dataframe.version` | 1.0.0-rc02 |
 | `settings.jvm.test.junitPlatformVersion` | 6.1.3 |
-| `settings.ktor.version` | 3.6.0 |
+| `settings.ktor.version` | 3.6.2 |
 | `settings.lombok.version` | 1.18.48 |
 | `settings.springBoot.version` | 4.1.1 |
 
-The `0.14.1` defaults above were checked against the tagged
-[`DefaultVersions.kt`](https://github.com/JetBrains/kotlin-toolchain/blob/f53674bce744f0b5e9ff235110dcc1d565d2c114/sources/frontend-api/src/org/jetbrains/amper/frontend/schema/DefaultVersions.kt).
-The tagged Markdown still says Kotlin `2.4.10`; the shipped default is `2.4.20`.
+The `0.15.0` defaults above were checked against the tagged
+[`DefaultVersions.kt`](https://github.com/JetBrains/kotlin-toolchain/blob/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/sources/frontend-api/src/org/jetbrains/amper/frontend/schema/DefaultVersions.kt).
+The tagged Markdown still says Kotlin `2.4.10`; the shipped default is `2.5.0`.
 
 ## `settings.jvm`
 
@@ -68,8 +68,8 @@ The same block exists under `test-settings.jvm`.
 
 | Attribute | Default | Meaning |
 |---|---|---|
-| `version` | 2.4.20 | Kotlin compiler and stdlib version |
-| `languageVersion` | major.minor of `version` | Source compatibility string, e.g. `"2.4"` |
+| `version` | 2.5.0 | Kotlin compiler and stdlib version |
+| `languageVersion` | unset (compiler default) | Source compatibility string, e.g. `"2.5"` |
 | `apiVersion` | from `languageVersion` | String; restrict bundled-library APIs to that language version |
 | `allWarningsAsErrors` | `false` | |
 | `suppressWarnings` | `false` | |
@@ -96,7 +96,7 @@ settings:
 
 Native caches reuse compiled external dependencies during non-optimized binary linking on compiler-supported targets.
 They do not incrementally compile a module into klibs or accelerate optimized release linking. Set
-`settings@native.kotlin.compileIncrementally: false` to opt out; the default Kotlin `2.4.20` supports the feature.
+`settings@native.kotlin.compileIncrementally: false` to opt out; the default Kotlin `2.5.0` supports the feature.
 
 ## `settings.native`
 
@@ -110,8 +110,8 @@ They do not incrementally compile a module into klibs or accelerate optimized re
 |---|---|---|
 | `namespace` | app: from `applicationId`; library: derived | Package for generated `R` and `BuildConfig` |
 | `applicationId` | required for apps | ID on device and in Play Store |
-| `compileSdk` | 37 | API level to compile against; int or object |
-| `targetSdk` | from `compileSdk` | |
+| `compileSdk` | 37.2 | API level to compile against; int or object |
+| `targetSdk` | from `compileSdk.apiLevel` | |
 | `minSdk` | 24 | |
 | `buildToolsVersion` | 37.0.0 | SDK Build Tools version. |
 | `versionCode` | 1 | |
@@ -134,10 +134,12 @@ build missing native binaries. The toolchain still warns if selected ABIs carry 
 
 ### `compileSdk` object form
 
+Omitting `compileSdk` selects 37.2. An explicit `compileSdk: 37` selects 37.0. Pin both components to request 37.2 explicitly.
+
 | Attribute | Default | Meaning |
 |---|---|---|
 | `apiLevel` | 37 | API level |
-| `minorApiLevel` | 0 | Minor API level |
+| `minorApiLevel` | 2 with the default major, 0 with an explicit major | Minor API level |
 | `sdkExtension` | `null` | SDK extension level |
 
 ```yaml
@@ -145,8 +147,7 @@ settings:
   android:
     compileSdk:
       apiLevel: 37
-      minorApiLevel: 1
-      sdkExtension: 2
+      minorApiLevel: 2
 ```
 
 ### `resourcePackaging`
@@ -225,17 +226,17 @@ coordinates after a successful Central upload. It does not release a deployment 
 | Attribute | Default |
 |---|---|
 | `enabled` | `false` |
-| `version` | 1.12.1 |
+| `version` | 1.13.0 |
 | `resources.packageName` | `""` |
 | `resources.exposedAccessors` | `false` |
 | `resources.nameOfResClass` | `"Res"` |
-| `experimental.hotReload.version` | 1.2.0 |
+| `experimental.hotReload.version` | 1.3.0 |
 
 ## Other Toolchain Blocks
 
 | Block | Notable keys |
 |---|---|
-| `settings.ktor` | `enabled`, `version` (3.6.0), `applyBom` (`true`) |
+| `settings.ktor` | `enabled`, `version` (3.6.2), `applyBom` (`true`) |
 | `settings.springBoot` | `enabled`, `version` (4.1.1), `applyBom` (`true`) |
 | `settings.lombok` | `enabled`, `version` (1.18.48) |
 | `settings.java.annotationProcessing.processors` | Java annotation processors |

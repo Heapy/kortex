@@ -1,6 +1,6 @@
 # Product Types
 
-Kotlin Toolchain `v0.14.1`. One module produces exactly one product.
+Kotlin Toolchain `v0.15.0`. One module produces exactly one product.
 
 ## Declaring
 
@@ -28,13 +28,12 @@ platform list from the type.
 | `wasm-js/app` | `wasmJs` |
 | `wasm-wasi/app` | `wasmWasi` |
 | `linux/app` | `linuxX64`, `linuxArm64` |
-| `macos/app` | `macosArm64` (`macosX64` deprecated) |
+| `macos/app` | `macosArm64` with default Kotlin 2.5 |
 | `windows/app` | `mingwX64` |
 | `jvm/amper-plugin` | `jvm` |
 
 Apple Intel is being phased out. `iosX64` is no longer accepted for `ios/app` — it remains available for `kmp/lib`,
-though Compose libraries already do not support it. `macosX64` is deprecated since Kotlin 2.3.20 and is no longer in
-the `macos/app` defaults.
+though Compose libraries already do not support it. Kotlin 2.5 rejects `macosX64`. The app defaults to `macosArm64`.
 
 ## `jvm/app`
 
@@ -115,6 +114,9 @@ To retrofit an existing Xcode project, ensure the target has:
    # This script is managed by the Kotlin Toolchain, do not edit manually!
    "${KOTLIN_CLI_WRAPPER_PATH}" tool xcode-integration
    ```
+
+For debugging on a simulator or physical device, `./kotlin run -m <app> --wait-for-debugger` starts the app
+suspended so LLDB can attach before application code runs.
 
 A specific Xcode scheme is enforced for the project.
 

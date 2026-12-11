@@ -1,6 +1,6 @@
 # Publishing Libraries And iOS Apps
 
-Kotlin Toolchain `v0.14.1`. Publishing is still in preview and likely to change.
+Kotlin Toolchain `v0.15.0`. Publishing is still in preview and likely to change.
 
 ## What Can Be Published
 

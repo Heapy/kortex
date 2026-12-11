@@ -1,8 +1,8 @@
-# Kotlin Toolchain upstream docs aggregate (v0.14.1)
+# Kotlin Toolchain upstream docs aggregate (v0.15.0)
 
 - Source repository: https://github.com/JetBrains/kotlin-toolchain
-- Ref: v0.14.1
-- SHA: f53674bce744f0b5e9ff235110dcc1d565d2c114
+- Ref: v0.15.0
+- SHA: cfb9126615ffd3adedafb203fb58ed9edfd70a6f
 - Scope: all Markdown files under docs/src at this ref, sorted by path
 
 ## Source file list
@@ -65,7 +65,7 @@
 
 ### docs/src/cli/index.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/cli/index.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/cli/index.md
 - HTML: https://kotlin-toolchain.org/dev/cli/index/
 
 ---
@@ -168,7 +168,7 @@ See `kotlin update -h` for more information about the available options.
 
 ### docs/src/cli/provisioning.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/cli/provisioning.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/cli/provisioning.md
 - HTML: https://kotlin-toolchain.org/dev/cli/provisioning/
 
 ---
@@ -233,6 +233,26 @@ Once running, the Kotlin CLI itself uses another cache directory, shared between
 dependencies, JDKs, and other tools).
 This location can be customized by setting the `KOTLIN_SHARED_CACHE_DIR` environment variable, or by using the
 `--shared-cache-dir` command line option (which takes precedence over the environment variable).
+
+## Cleaning old data
+
+If you often update the Kotlin CLI, old distribution versions pile up in the machine-wide caches over time.
+The same happens with old telemetry and downloaded tools.
+
+Use `kotlin clean --old --shared` to remove such old data.
+The distributions that the current command runs from are never removed.
+
+Data counts as old when it was created or last used more than the given number of days ago:
+logs and telemetry are judged by when they were created, and other cached data by when it was
+last read or modified. The default is 30 days. Change it with the `--older-than-days` option:
+
+```bash
+kotlin clean --old --shared --older-than-days 60
+```
+
+Use `--dry-run` to only print the data that would be removed, without removing it.
+Without `--shared`, the same idea applies to the current project: `kotlin clean --old` removes the old
+project logs. Use `--all` to clean both the project and the shared caches.
 
 ## Disabling the welcome banner
 
@@ -323,7 +343,7 @@ This is, again, not recommended — please use with care.
 
 ### docs/src/faq.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/faq.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/faq.md
 - HTML: https://kotlin-toolchain.org/dev/faq/
 
 ---
@@ -471,7 +491,7 @@ Yes! The Kotlin Toolchain now includes a preview of a plugin system. See the ded
 
 ### docs/src/getting-started/ide-setup.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/getting-started/ide-setup.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/getting-started/ide-setup.md
 - HTML: https://kotlin-toolchain.org/dev/getting-started/ide-setup/
 
 ---
@@ -503,7 +523,7 @@ description: This page describes how to set up your IDE to work with the Kotlin 
 
 ### docs/src/getting-started/index.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/getting-started/index.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/getting-started/index.md
 - HTML: https://kotlin-toolchain.org/dev/getting-started/index/
 
 ---
@@ -548,7 +568,7 @@ Ready to try the Kotlin Toolchain? Choose the right approach for you:
 
 ### docs/src/getting-started/migrating-from-gradle.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/getting-started/migrating-from-gradle.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/getting-started/migrating-from-gradle.md
 - HTML: https://kotlin-toolchain.org/dev/getting-started/migrating-from-gradle/
 
 ---
@@ -1171,7 +1191,7 @@ setup entirely. Read more on the [Testing](../user-guide/testing.md) page.
 
 ### docs/src/getting-started/migrating-from-maven.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/getting-started/migrating-from-maven.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/getting-started/migrating-from-maven.md
 - HTML: https://kotlin-toolchain.org/dev/getting-started/migrating-from-maven/
 
 ---
@@ -1388,7 +1408,7 @@ The following Maven features are not handled by the converter and require manual
 
 ### docs/src/getting-started/tutorial.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/getting-started/tutorial.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/getting-started/tutorial.md
 - HTML: https://kotlin-toolchain.org/dev/getting-started/tutorial/
 
 ---
@@ -2021,7 +2041,7 @@ Check the [user guide](../user-guide/index.md) and explore [example projects]({{
 
 ### docs/src/index.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/index.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/index.md
 - HTML: https://kotlin-toolchain.org/dev/
 
 ---
@@ -2194,7 +2214,7 @@ The Kotlin Toolchain is [Alpha](https://kotlinlang.org/docs/components-stability
 
 ### docs/src/reference/module.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/reference/module.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/reference/module.md
 - HTML: https://kotlin-toolchain.org/dev/reference/module/
 
 ---
@@ -2643,7 +2663,7 @@ framework. Read more about [Compose configuration](../user-guide/builtin-tech/co
 | Attribute              | Default  | Description                                                    |
 |------------------------|----------|----------------------------------------------------------------|
 | `enabled: boolean`     | `false`  | Enable Compose runtime, dependencies and the compiler plugins. |
-| `version: string`      | `1.12.1` | The Compose plugin version to use.                             |
+| `version: string`      | `1.13.0` | The Compose plugin version to use.                             |
 | `resources: object`    |          | Compose Resources settings.                                    |
 | `experimental: object` |          | Experimental Compose settings.                                 |
 
@@ -2665,7 +2685,7 @@ framework. Read more about [Compose configuration](../user-guide/builtin-tech/co
 
 | Attribute         | Default | Description                                      |
 |-------------------|---------|--------------------------------------------------|
-| `version: string` | `1.2.0` | The Compose Hot Reload toolchain version to use. |
+| `version: string` | `1.3.0` | The Compose Hot Reload toolchain version to use. |
 
 Examples:
 
@@ -2678,14 +2698,14 @@ settings:
 settings:
   compose:
     enabled: true
-    version: 1.12.1
+    version: 1.12.2
 ```
 
 ```yaml title="Full form with resources configuration"
 settings:
   compose:
     enabled: true
-    version: 1.12.1
+    version: 1.12.2
     resources:
       packageName: "com.example.myapp.resources"
       exposedAccessors: true
@@ -2892,7 +2912,7 @@ plugin.
 | Attribute          | Default      | Description                                        |
 |--------------------|--------------|----------------------------------------------------|
 | `enabled: boolean` | `false`      | Enable the Kotlin DataFrame compiler plugin        |
-| `version: string`  | `1.0.0-rc01` | The version of the Kotlin DataFrame library to use |
+| `version: string`  | `1.0.0-rc02` | The version of the Kotlin DataFrame library to use |
 
 #### `settings.kotlin.jsPlainObjects`
 
@@ -2945,7 +2965,7 @@ which allows processing Kotlin source code with custom processors (usually to ge
 
 | Attribute                               | Default | Description                                                                                                              |
 |-----------------------------------------|---------|--------------------------------------------------------------------------------------------------------------------------|
-| `version: string`                       | `2.3.12` | The version of KSP to use                                                                                               |
+| `version: string`                       | `2.3.14` | The version of KSP to use                                                                                               |
 | `processors: string list`               | `[]`    | The list of KSP processors to use. Each item can be a path to a local module, a catalog reference, or maven coordinates. |
 | `processorOptions: map<string, string>` | `{}`    | Some options to pass to KSP processors. Refer to each processor documentation for details.                               |
 
@@ -2978,7 +2998,7 @@ The value can be the simple `enabled` string, or an object with the following at
 | Attribute          | Default  | Description                                                                                                                                                                           |
 |--------------------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `enabled: boolean` | `false`  | Enable the `@Serializable` annotation processing, and add the core serialization library. When enabled, a built-in catalog for kotlinx.serialization format dependencies is provided. |
-| `version: string`  | `1.11.0` | The version to use for the core serialization library and the serialization formats.                                                                                                  |
+| `version: string`  | `1.13.0` | The version to use for the core serialization library and the serialization formats.                                                                                                  |
 
 !!! warning
 
@@ -3025,7 +3045,7 @@ dependencies:
 | Attribute           | Default | Description                                                                                                          |
 |---------------------|---------|----------------------------------------------------------------------------------------------------------------------|
 | `enabled: boolean`  | `false` | Enable the Ktor server framework. This is just a convenience to generate library catalog entries for Ktor libraries. |
-| `version: string`   | `3.6.0` | The Ktor version used for the BOM and in the generated library catalog entries                                       |
+| `version: string`   | `3.6.2` | The Ktor version used for the BOM and in the generated library catalog entries                                       |
 | `applyBom: boolean` | `true`  | Whether to apply the Ktor BOM                                                                                        |
 
 Example:
@@ -3139,7 +3159,7 @@ settings:
 
 ### docs/src/reference/project.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/reference/project.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/reference/project.md
 - HTML: https://kotlin-toolchain.org/dev/reference/project/
 
 ---
@@ -3226,7 +3246,7 @@ Learn more about the [plugin structure](../user-guide/plugins/topics/structure.m
 
 ### docs/src/user-guide/advanced/java-annotation-processing.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/advanced/java-annotation-processing.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/advanced/java-annotation-processing.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/advanced/java-annotation-processing/
 
 ---
@@ -3266,7 +3286,7 @@ settings:
 
 ### docs/src/user-guide/advanced/jdk-provisioning.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/advanced/jdk-provisioning.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/advanced/jdk-provisioning.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/advanced/jdk-provisioning/
 
 ---
@@ -3478,7 +3498,7 @@ settings:
 
 ### docs/src/user-guide/advanced/kotlin-compiler-plugins.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/advanced/kotlin-compiler-plugins.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/advanced/kotlin-compiler-plugins.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/advanced/kotlin-compiler-plugins/
 
 ---
@@ -3738,7 +3758,7 @@ You can learn how to configure this plugin in the
 
 ### docs/src/user-guide/advanced/maven-like-layout.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/advanced/maven-like-layout.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/advanced/maven-like-layout.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/advanced/maven-like-layout/
 
 ---
@@ -3795,7 +3815,7 @@ layout: maven-like
 
 ### docs/src/user-guide/advanced/maven-plugins.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/advanced/maven-plugins.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/advanced/maven-plugins.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/advanced/maven-plugins/
 
 ---
@@ -4000,7 +4020,7 @@ but some plugins may rely on Maven APIs or capabilities that the Kotlin Toolchai
 
 ### docs/src/user-guide/advanced/native-interop.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/advanced/native-interop.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/advanced/native-interop.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/advanced/native-interop/
 
 ---
@@ -4053,7 +4073,7 @@ See the [relevant docs](../plugins/topics/tasks.md#contributing-back-to-the-buil
 
 ### docs/src/user-guide/basics.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/basics.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/basics.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/basics/
 
 ---
@@ -4362,7 +4382,7 @@ Such paths are resolved against **the directory containing the `.yaml` file wher
 
 ### docs/src/user-guide/builtin-tech/compose-multiplatform.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/builtin-tech/compose-multiplatform.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/builtin-tech/compose-multiplatform.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/builtin-tech/compose-multiplatform/
 
 ---
@@ -4686,7 +4706,7 @@ settings:
 
 ### docs/src/user-guide/builtin-tech/kotlinx-rpc.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/builtin-tech/kotlinx-rpc.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/builtin-tech/kotlinx-rpc.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/builtin-tech/kotlinx-rpc/
 
 ---
@@ -4719,7 +4739,7 @@ This will automatically:
 
 ### docs/src/user-guide/builtin-tech/kotlinx-serialization.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/builtin-tech/kotlinx-serialization.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/builtin-tech/kotlinx-serialization.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/builtin-tech/kotlinx-serialization/
 
 ---
@@ -4809,7 +4829,7 @@ your `dependencies` section. This gives you control in multiple cases:
 
 ### docs/src/user-guide/builtin-tech/ksp/index.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/builtin-tech/ksp/index.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/builtin-tech/ksp/index.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/builtin-tech/ksp/index/
 
 ---
@@ -4952,7 +4972,7 @@ For more information about how to write your own processor, check out
 
 ### docs/src/user-guide/builtin-tech/ksp/room.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/builtin-tech/ksp/room.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/builtin-tech/ksp/room.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/builtin-tech/ksp/room/
 
 # Room
@@ -5064,7 +5084,7 @@ For the latest information on Room, please refer to the [official documentation]
 
 ### docs/src/user-guide/builtin-tech/ktor.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/builtin-tech/ktor.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/builtin-tech/ktor.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/builtin-tech/ktor/
 
 ---
@@ -5110,7 +5130,7 @@ settings:
 
 ### docs/src/user-guide/builtin-tech/lombok.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/builtin-tech/lombok.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/builtin-tech/lombok.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/builtin-tech/lombok/
 
 ---
@@ -5142,7 +5162,7 @@ settings:
 
 ### docs/src/user-guide/builtin-tech/spring.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/builtin-tech/spring.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/builtin-tech/spring.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/builtin-tech/spring/
 
 ---
@@ -5201,7 +5221,7 @@ settings:
 
 ### docs/src/user-guide/dependencies.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/dependencies.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/dependencies.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/dependencies/
 
 ---
@@ -5785,7 +5805,7 @@ are published by those dependencies and are collected by walking the whole depen
 
 ### docs/src/user-guide/index.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/index.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/index.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/index/
 
 ---
@@ -5808,7 +5828,7 @@ For a more hands-on experience, check out the [Getting started](../getting-start
 
 ### docs/src/user-guide/multiplatform.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/multiplatform.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/multiplatform.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/multiplatform/
 
 ---
@@ -6202,7 +6222,7 @@ See more in the dedicated [Swift support](product-types/ios-app.md#swift-support
 
 ### docs/src/user-guide/plugins/overview.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/plugins/overview.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/plugins/overview.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/plugins/overview/
 
 ---
@@ -6282,7 +6302,7 @@ For more information on these features, see the KDocs on these built‑in config
 
 ### docs/src/user-guide/plugins/quick-start.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/plugins/quick-start.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/plugins/quick-start.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/plugins/quick-start/
 
 ---
@@ -6747,7 +6767,7 @@ If you haven't already, check the more detailed reference on the specific topics
 
 ### docs/src/user-guide/plugins/topics/checks.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/plugins/topics/checks.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/plugins/topics/checks.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/plugins/topics/checks/
 
 ---
@@ -6811,7 +6831,7 @@ checks:
 
 ### docs/src/user-guide/plugins/topics/configuration.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/plugins/topics/configuration.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/plugins/topics/configuration.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/plugins/topics/configuration/
 
 ---
@@ -7036,7 +7056,7 @@ And in this case an **explicit YAML type tag** is required to communicate the ex
 
 ### docs/src/user-guide/plugins/topics/custom-commands.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/plugins/topics/custom-commands.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/plugins/topics/custom-commands.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/plugins/topics/custom-commands/
 
 ---
@@ -7090,7 +7110,7 @@ commands:
 
 ### docs/src/user-guide/plugins/topics/references.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/plugins/topics/references.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/plugins/topics/references.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/plugins/topics/references/
 
 ---
@@ -7265,7 +7285,7 @@ tasks:
 
 ### docs/src/user-guide/plugins/topics/structure.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/plugins/topics/structure.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/plugins/topics/structure.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/plugins/topics/structure/
 
 ---
@@ -7358,7 +7378,7 @@ Plugins can be enabled and [configured](configuration.md#plugin-settings) like t
 
 ### docs/src/user-guide/plugins/topics/tasks.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/plugins/topics/tasks.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/plugins/topics/tasks.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/plugins/topics/tasks/
 
 ---
@@ -7726,7 +7746,7 @@ plugin samples in the `build-sources` directory of the Kotlin project.
 
 ### docs/src/user-guide/product-types/android-app.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/product-types/android-app.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/product-types/android-app.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/product-types/android-app/
 
 ---
@@ -8048,7 +8068,7 @@ This file will be found and consumed automatically.
 
 ### docs/src/user-guide/product-types/ios-app.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/product-types/ios-app.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/product-types/ios-app.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/product-types/ios-app/
 
 ---
@@ -8205,7 +8225,7 @@ to App Store Connect and TestFlight.
 
 ### docs/src/user-guide/product-types/js-app.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/product-types/js-app.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/product-types/js-app.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/product-types/js-app/
 
 ---
@@ -8281,7 +8301,7 @@ There is no extra packaging facilities at the moment, and the `package` command 
 
 ### docs/src/user-guide/product-types/jvm-app.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/product-types/jvm-app.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/product-types/jvm-app.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/product-types/jvm-app/
 
 ---
@@ -8363,7 +8383,7 @@ It provides a convenient, runnable self-contained deployment unit that includes 
 
 ### docs/src/user-guide/product-types/jvm-lib.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/product-types/jvm-lib.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/product-types/jvm-lib.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/product-types/jvm-lib/
 
 ---
@@ -8419,7 +8439,7 @@ Read more about this in the [publishing](../publishing/libraries.md) guide.
 
 ### docs/src/user-guide/product-types/kmp-lib.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/product-types/kmp-lib.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/product-types/kmp-lib.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/product-types/kmp-lib/
 
 ---
@@ -8451,7 +8471,7 @@ Read more about this in the [publishing](../publishing/libraries.md) guide.
 
 ### docs/src/user-guide/product-types/native-app.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/product-types/native-app.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/product-types/native-app.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/product-types/native-app/
 
 ---
@@ -8532,7 +8552,7 @@ product types.
 
 ### docs/src/user-guide/product-types/overview.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/product-types/overview.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/product-types/overview.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/product-types/overview/
 
 ---
@@ -8566,7 +8586,7 @@ Here is the list of supported product types:
 
 ### docs/src/user-guide/product-types/wasm-js-app.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/product-types/wasm-js-app.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/product-types/wasm-js-app.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/product-types/wasm-js-app/
 
 ---
@@ -8684,7 +8704,7 @@ Tests targeting Wasm JS target are not supported yet, but we are [working on it]
 
 ### docs/src/user-guide/product-types/wasm-wasi-app.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/product-types/wasm-wasi-app.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/product-types/wasm-wasi-app.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/product-types/wasm-wasi-app/
 
 ---
@@ -8752,7 +8772,7 @@ There are no extra packaging facilities at the moment, and the `package` command
 
 ### docs/src/user-guide/publishing/android-application.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/publishing/android-application.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/publishing/android-application.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/publishing/android-application/
 
 ---
@@ -8810,7 +8830,7 @@ projects yet. Use the Kotlin CLI to create the AAB.
 
 ### docs/src/user-guide/publishing/ios-application.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/publishing/ios-application.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/publishing/ios-application.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/publishing/ios-application/
 
 ---
@@ -8970,7 +8990,7 @@ it for App Store review.
 
 ### docs/src/user-guide/publishing/libraries.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/publishing/libraries.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/publishing/libraries.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/publishing/libraries/
 
 ---
@@ -9262,7 +9282,7 @@ variable.
 
 ### docs/src/user-guide/templates.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/templates.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/templates.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/templates/
 
 ---
@@ -9601,7 +9621,7 @@ apply:
 
 ### docs/src/user-guide/testing.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/testing.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/testing.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/testing/
 
 ---
@@ -9705,7 +9725,7 @@ test-settings:
 
 ### docs/src/user-guide/yaml-primer.md
 
-- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/f53674bce744f0b5e9ff235110dcc1d565d2c114/docs/src/user-guide/yaml-primer.md
+- Raw: https://raw.githubusercontent.com/JetBrains/kotlin-toolchain/cfb9126615ffd3adedafb203fb58ed9edfd70a6f/docs/src/user-guide/yaml-primer.md
 - HTML: https://kotlin-toolchain.org/dev/user-guide/yaml-primer/
 
 ---

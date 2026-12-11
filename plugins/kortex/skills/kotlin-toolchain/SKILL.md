@@ -1,6 +1,6 @@
 ---
 name: kotlin-toolchain
-description: Use when working with JetBrains Kotlin Toolchain v0.14.x, formerly Amper, including module.yaml, project.yaml, module templates, nested templates, libs.versions.toml, the kotlin CLI wrapper, `//` project paths, Kotlin/JVM, Android, iOS, Kotlin Multiplatform, Kotlin/JS, Kotlin/Wasm (wasm-js, wasm-wasi), Kotlin/Native, Apple platform support and deprecations, macOS/Xcode compatibility, ARM64 hosts and cross-compilation, GitHub Actions runners, server-side apps, dependencies, testing, SwiftPM dependencies, KMP library publishing, Maven Central, TestFlight, Android desugaring, download mirrors, build plugins, built-in technologies (Compose, Ktor, Spring Boot, serialization, kotlinx.rpc, DataFrame, Power Assert, KSP, Lombok), Maven and Gradle migration, JDK provisioning, and toolchain caches.
+description: Use when working with JetBrains Kotlin Toolchain v0.15.x, formerly Amper, including module.yaml, project.yaml, module templates, nested templates, libs.versions.toml, the kotlin CLI wrapper, `//` project paths, Kotlin/JVM, Android, iOS, Kotlin Multiplatform, Kotlin/JS, Kotlin/Wasm (wasm-js, wasm-wasi), Kotlin/Native, Apple platform support and deprecations, macOS/Xcode compatibility, ARM64 hosts and cross-compilation, GitHub Actions runners, server-side apps, dependencies, testing, SwiftPM dependencies, KMP library publishing, Maven Central, TestFlight, Android desugaring, download mirrors, build plugins, built-in technologies (Compose, Ktor, Spring Boot, serialization, kotlinx.rpc, DataFrame, Power Assert, KSP, Lombok), Maven and Gradle migration, JDK provisioning, and toolchain caches.
 ---
 
 # Kotlin Toolchain
@@ -13,24 +13,24 @@ Maven project to Kotlin Toolchain. Kotlin Toolchain is not Gradle, not Maven, an
 
 ## Source Snapshot
 
-This skill is generated from the official upstream docs for `v0.14.1`, the default supported version:
+This skill is generated from the official upstream docs for `v0.15.0`, the default supported version:
 
 - Repository: `https://github.com/JetBrains/kotlin-toolchain`
-- Ref: `v0.14.1`
-- SHA: `f53674bce744f0b5e9ff235110dcc1d565d2c114`
-- Full aggregate: `generation/upstream-docs-v0.14.1.md`
+- Ref: `v0.15.0`
+- SHA: `cfb9126615ffd3adedafb203fb58ed9edfd70a6f`
+- Full aggregate: `generation/upstream-docs-v0.15.0.md`
 - Generation notes: `generation/generation-steps.md`
 
-Statements here come from those docs, from the 0.14.0 and 0.14.1 release notes, and from spot-checks against the tagged source
+Statements here come from those docs, from the 0.15.0 release notes, and from spot-checks against the tagged source
 tree. Where the docs lag the code, this skill follows the code and says so. The GitHub Actions and local plugin
 distribution guidance are separately maintained Heapy integrations, not part of that upstream snapshot. The
 [Native host and Apple compatibility notes](references/native-platform-support.md) are separately dated against
 Kotlin, Apple, and runner documentation; they do not change the pinned KTC version.
 
 The tagged docs still contain stale Kotlin defaults and Wasm-test limitations. This
-skill follows the tagged source for those points; see [migration and source notes](references/migrating-0.13-to-0.14.md).
+skill follows the tagged source for those points; see [migration and source notes](references/migrating-0.14-to-0.15.md).
 
-This skill and its topic references target the tagged `0.14.1` release. Check the project wrapper before applying
+This skill and its topic references target the tagged `0.15.0` release. Check the project wrapper before applying
 version-sensitive defaults or syntax.
 
 The project is Alpha and the docs move quickly. Treat defaults and edge-case syntax as version-sensitive. When precision
@@ -61,7 +61,7 @@ distribution paths. Do not rename those to `kotlin`. The YouTrack project, howev
 | [`references/ktc-plugins.md`](references/ktc-plugins.md) | Installing and updating local source plugins, `ktc-plugin.yaml`, available Heapy plugins and compatibility limits |
 | [`references/maven-migration.md`](references/maven-migration.md) | `convert-project`, `mavenPlugins`, migration gaps |
 | [`references/gradle-migration.md`](references/gradle-migration.md) | Translating `build.gradle(.kts)`, convention plugins, and source sets by hand |
-| [`references/migrating-0.13-to-0.14.md`](references/migrating-0.13-to-0.14.md) | Upgrading to 0.14.1, refreshing provisioned JDKs, Android identity, serialization migration, and tagged-doc corrections |
+| [`references/migrating-0.14-to-0.15.md`](references/migrating-0.14-to-0.15.md) | Upgrading to 0.15.0, Kotlin 2.5, Apple target removals, Android SDK 37.2, and tagged-doc corrections |
 | [`references/known-issues.md`](references/known-issues.md) | Tracked defects and workarounds — check before diagnosing odd behavior |
 | [`references/codex-sandbox-caches.md`](references/codex-sandbox-caches.md) | Running the toolchain in a Codex `workspace-write` sandbox |
 
@@ -78,22 +78,22 @@ Run this once per session, the first time this skill is used in a Kotlin Toolcha
    `kotlin.bat` carries the same value as `set kotlin_cli_version=`. A repo without a wrapper has nothing to check —
    skip to `First Moves`.
 
-2. Compare it to `0.14.1`, the version this skill is generated from.
+2. Compare it to `0.15.0`, the version this skill is generated from.
 
 3. If the pin differs, consult that release's tagged docs and the project CLI for version-sensitive behavior.
    Explain an upgrade when relevant; obtain approval unless the user already requested it. Continue compatible
    work while an optional upgrade is undecided.
 
-4. For an authorized upgrade to this snapshot, run `./kotlin update --target-version 0.14.1`. It rewrites `kotlin`
-   and `kotlin.bat` and verifies the new distribution. Follow the [migration guide](references/migrating-0.13-to-0.14.md)
+4. For an authorized upgrade to this snapshot, run `./kotlin update --target-version 0.15.0`. It rewrites `kotlin`
+   and `kotlin.bat` and verifies the new distribution. Follow the [migration guide](references/migrating-0.14-to-0.15.md)
    and re-read the wrapper pin.
-   For 0.14.1, run `./kotlin clean` in each project using a provisioned JDK so it can pick up a patched build.
+   Check the effective Kotlin compiler, Android SDK and Apple targets before running each module’s tests.
    Leave the wrapper changes uncommitted unless a commit is part of the user's request.
 
 5. If the user keeps the older version, do not apply the new syntax or defaults to it.
 
 `./kotlin update` without `--target-version` selects the latest release. If the project's version is newer than
-`0.14.1`, prefer its tagged docs and what its CLI reports (`./kotlin show ...`, `--help`) over this snapshot.
+`0.15.0`, prefer its tagged docs and what its CLI reports (`./kotlin show ...`, `--help`) over this snapshot.
 
 A globally installed `kotlin` is not a shortcut past this. It walks up from the current directory looking
 for a project with its own wrapper, and runs that wrapper's version instead of its own.
@@ -202,7 +202,7 @@ product:
 | `wasm-js/app` | `wasmJs` | `build` packages a web app; `run` serves it in a browser |
 | `wasm-wasi/app` | `wasmWasi` | incomplete preview, run it with an external WASI runtime |
 | `linux/app` | `linuxX64`, `linuxArm64` | `.kexe` output, no `package` |
-| `macos/app` | `macosArm64` | `macosX64` deprecated and dropped from defaults |
+| `macos/app` | `macosArm64` | Kotlin 2.5 rejects `macosX64` |
 | `windows/app` | `mingwX64` | `.exe` output, no `package` |
 | `jvm/amper-plugin` | `jvm` | local build plugin module |
 
@@ -241,27 +241,27 @@ and it needs the object form with `publish: true` to also be a publish target. D
 
 ## Settings Defaults
 
-Defaults checked against `DefaultVersions.kt` at the pinned `v0.14.1` tag:
+Defaults checked against `DefaultVersions.kt` at the pinned `v0.15.0` tag:
 
 | Setting | Default |
 |---|---|
-| JDK major version | 25 |
-| `settings.kotlin.version` | 2.4.20 |
-| `settings.android.compileSdk` | 37 |
+| Default JDK major version | 25 |
+| Minimum JDK to run the toolchain | 17 |
+| `settings.kotlin.version` | 2.5.0 |
+| Minimum `settings.kotlin.version` | 2.2.20 |
+| `settings.android.compileSdk` | 37.2 |
 | `settings.android.minSdk` | 24 |
 | `settings.android.buildToolsVersion` | 37.0.0 |
-| `settings.compose.version` | 1.12.1 |
-| `settings.compose.experimental.hotReload.version` | 1.2.0 |
-| `settings.kotlin.serialization.version` | 1.11.0 |
-| `settings.kotlin.ksp.version` | 2.3.12 |
+| `settings.compose.version` | 1.13.0 |
+| `settings.compose.experimental.hotReload.version` | 1.3.0 |
+| `settings.kotlin.serialization.version` | 1.13.0 |
+| `settings.kotlin.ksp.version` | 2.3.14 |
 | `settings.kotlin.rpc.version` | 0.10.4 |
-| `settings.kotlin.dataframe.version` | 1.0.0-rc01 |
+| `settings.kotlin.dataframe.version` | 1.0.0-rc02 |
 | `settings.jvm.test.junitPlatformVersion` | 6.1.3 |
-| `settings.ktor.version` | 3.6.0 |
+| `settings.ktor.version` | 3.6.2 |
 | `settings.lombok.version` | 1.18.48 |
 | `settings.springBoot.version` | 4.1.1 |
-
-Running the toolchain itself needs JDK 17 or newer, and `settings.kotlin.version` must be at least 2.2.20.
 
 Always re-check defaults for a real project with `./kotlin show settings`.
 
@@ -290,7 +290,7 @@ Linux ARM64 needs cross-compilation on a supported host, and Apple device ARM64 
 Use [Native platform support](references/native-platform-support.md) before choosing a matrix or removing targets.
 
 The hierarchy starts at `common` and includes `jvm`, `android`, `web` (`js`, `wasmJs`), `wasmWasi`, and native families
-such as `linux`, `mingw`, `apple`, and `androidNative`. `macosX64`, `watchosArm32`, and `tvosX64` are deprecated.
+such as `linux`, `mingw`, `apple`, and `androidNative`. Kotlin 2.5 rejects `macosX64`, `watchosArm32`, and `tvosX64`.
 
 - Use `src@platform`, `resources@platform`, `test@platform`, `testResources@platform`, `dependencies@platform`, and
   `settings@platform`.
@@ -430,7 +430,7 @@ outputs, checks, and commands. Plugins cannot be consumed as Maven-published bui
 [`references/plugins.md`](references/plugins.md).
 
 For source distribution, use [Heapy's local plugin installer and catalog](references/ktc-plugins.md). It covers
-`ktc-plugins`, producer `ktc-plugin.yaml` descriptors, consumer lockfiles, and integrations for formatting, API checks,
+`ktc-plugins`, producer `ktc-plugin.yaml` descriptors with advisory `testedKtcVersions`, consumer lockfiles, and integrations for formatting, API checks,
 coverage, documentation, containers, application distributions, benchmarks, Kotest, and SQLDelight.
 Check each adapter's configuration, platform, and parser limits before enabling it on a real module.
 

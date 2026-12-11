@@ -1,6 +1,6 @@
 # Multiplatform Modules
 
-Kotlin Toolchain `v0.14.1`.
+Kotlin Toolchain `v0.15.0`.
 
 ## Platform Hierarchy
 
@@ -20,21 +20,21 @@ common
      │   ╰─ mingwX64
      ├─ apple
      │   ├─ macos
-     │   │   ├─ macosX64 (deprecated)
+     │   │   ├─ macosX64 (unsupported with Kotlin 2.5)
      │   │   ╰─ macosArm64
      │   ├─ ios
      │   │   ├─ iosArm64
      │   │   ├─ iosSimulatorArm64
      │   │   ╰─ iosX64
      │   ├─ watchos
-     │   │   ├─ watchosArm32 (deprecated)
+     │   │   ├─ watchosArm32 (unsupported with Kotlin 2.5)
      │   │   ├─ watchosArm64
      │   │   ├─ watchosDeviceArm64
      │   │   ╰─ watchosSimulatorArm64
      │   ╰─ tvos
      │       ├─ tvosArm64
      │       ├─ tvosSimulatorArm64
-     │       ╰─ tvosX64 (deprecated)
+     │       ╰─ tvosX64 (unsupported with Kotlin 2.5)
      ╰─ androidNative
          ├─ androidNativeArm32
          ├─ androidNativeArm64
@@ -44,8 +44,9 @@ common
 
 Intermediate nodes are platform *families*, leaves are *platforms*. Not all of them are equally supported or tested.
 
-`macosX64`, `watchosArm32`, and `tvosX64` are deprecated. `iosX64` still exists for `kmp/lib` but is not
-accepted by `ios/app` and is being phased out. It is currently Tier 3, not a deprecated Kotlin target.
+The default compiler rejects `macosX64`, `watchosArm32`, and `tvosX64`. With older compiler pins,
+KTC reports a warning from Kotlin 2.3.20 for the two x64 targets and 2.4.20 for watchOS Arm32. `iosX64` still exists for `kmp/lib` but is not
+accepted by `ios/app` and is being phased out. Check its status against the project’s compiler and dependencies.
 For compiler hosts, Apple SDK compatibility, and build/test matrix decisions, read
 [Native platform support](native-platform-support.md). Kotlin's deprecated `watchosX64` is absent from this KTC
 hierarchy; do not add it as a leaf.
