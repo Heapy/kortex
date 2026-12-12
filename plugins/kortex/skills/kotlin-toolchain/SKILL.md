@@ -11,6 +11,11 @@ types, dependency wiring, multiplatform layout, publishing, and local build plug
 Do not apply this skill to Gradle or Maven build editing unless the task is explicitly about converting a Gradle or
 Maven project to Kotlin Toolchain. Kotlin Toolchain is not Gradle, not Maven, and not the old Amper `*.amper` syntax.
 
+For Gradle migrations, start with the [Gradle migration guide](references/gradle-migration.md). Use the
+companion `gradle-to-ktc` skill when available. It runs the converter and compares both builds. Use this skill to
+review and repair the generated KTC configuration against its wrapper version. If a port already exists, continue
+from its report and preserve manual edits.
+
 ## Source Snapshot
 
 This skill is generated from the official upstream docs for `v0.15.0`, the default supported version:
@@ -60,7 +65,7 @@ distribution paths. Do not rename those to `kotlin`. The YouTrack project, howev
 | [`references/plugins.md`](references/plugins.md) | Authoring `jvm/amper-plugin` modules, `plugin.yaml`, task actions |
 | [`references/ktc-plugins.md`](references/ktc-plugins.md) | Installing and updating local source plugins, `ktc-plugin.yaml`, available Heapy plugins and compatibility limits |
 | [`references/maven-migration.md`](references/maven-migration.md) | `convert-project`, `mavenPlugins`, migration gaps |
-| [`references/gradle-migration.md`](references/gradle-migration.md) | Translating `build.gradle(.kts)`, convention plugins, and source sets by hand |
+| [`references/gradle-migration.md`](references/gradle-migration.md) | Converting Gradle builds with `gradle-to-ktc`, checking parity and translating unsupported build logic |
 | [`references/migrating-0.14-to-0.15.md`](references/migrating-0.14-to-0.15.md) | Upgrading to 0.15.0, Kotlin 2.5, Apple target removals, Android SDK 37.2, and tagged-doc corrections |
 | [`references/known-issues.md`](references/known-issues.md) | Tracked defects and workarounds — check before diagnosing odd behavior |
 | [`references/codex-sandbox-caches.md`](references/codex-sandbox-caches.md) | Running the toolchain in a Codex `workspace-write` sandbox |

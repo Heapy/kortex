@@ -2,9 +2,8 @@
 
 Kotlin Toolchain `v0.15.0`.
 
-There is no conversion tool for Gradle projects at the moment: Gradle build scripts contain arbitrary code, which
-makes a deterministic conversion hard to define — see [`gradle-migration.md`](gradle-migration.md) for the manual
-route. Maven does have a converter.
+Kotlin Toolchain's `convert-project` handles Maven builds. For Gradle, see the
+[Gradle migration guide](gradle-migration.md) for Heapy's `gradle-to-ktc` skill, verification and manual steps.
 
 ## Converting A Maven Project
 

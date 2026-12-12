@@ -15,8 +15,11 @@ covers upgrading an existing project to this release.
 
 ## Installation
 
-The skill is distributed as part of the `kortex` plugin. Add the `Heapy/kortex` marketplace, then install the plugin
-for your host.
+For [Gradle migrations](references/gradle-migration.md), install both `kotlin-toolchain` and `gradle-to-ktc`.
+The [converter quickstart](https://github.com/Heapy/gradle-to-ktc#install-the-skills) covers both plugins and
+individual skill installation. The migration skill downloads the CLI and checks the converted build.
+
+For general KTC work, choose the `kortex` plugin for your host or install this one skill with `npx`.
 
 ### Codex
 
@@ -39,9 +42,16 @@ codex plugin add kortex@kortex
 /extensions install kortex
 ```
 
+### Individual skill with npx
+
+```sh
+npx skills add Heapy/kortex --skill kotlin-toolchain -g
+```
+
 ## Usage
 
-After installation, invoke the skill using the syntax for your host:
+With the plugin, invoke the skill using the syntax for your host. For an individual installation, ask your agent
+to use `kotlin-toolchain` directly.
 
 | Host | Example |
 |---|---|

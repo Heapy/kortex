@@ -2,16 +2,31 @@
 
 Kotlin Toolchain `v0.15.0`.
 
-There is no `convert-project` equivalent for Gradle: build scripts are arbitrary code, so a faithful automatic
-translation is not definable. Migration is by hand, module by module. For Maven projects use the converter described in
-[`maven-migration.md`](maven-migration.md) instead.
+## Start with the Gradle model
+
+For a trusted checkout, use Heapy's [gradle-to-ktc](https://github.com/Heapy/gradle-to-ktc) skill to generate
+a first pass and compare the builds. The separate [Maven converter](maven-migration.md) handles Maven projects.
+
+1. Review the wrapper, settings and build logic before execution. Even a live dry run evaluates Gradle code.
+   If a port already exists, skip to step 3 to preserve manual edits.
+2. Use `gradle-to-ktc` in this session to preview the module plan and convert to an unused sibling directory.
+   The skill downloads and verifies the CLI. Keep the original Gradle tree as a baseline. If the skill is missing,
+   point to the [plugin and npx instructions](https://github.com/Heapy/gradle-to-ktc#install-the-skills).
+   You can also use the standalone CLI or the manual steps below.
+3. Read the output's `.gradle-to-ktc/migration-report.json`
+   and wrapper pin. Check `./kotlin show modules`, trace inherited settings with `./kotlin show settings -m <module>`
+   and use the mappings below to repair the generated files. Use `kotlin.bat` on Windows.
+4. From the Gradle root, use the same launcher to rerun `verify . --out <same-output-directory> --json` after edits.
+   Inspect `.gradle-to-ktc/result.json`. Compare test identities, classpaths and artifacts. Report any differences
+   and unverified targets, custom tasks, generators and publishing steps. A successful KTC build alone cannot
+   establish equivalence.
 
 ## Concept Mapping
 
 | Gradle | Kotlin Toolchain |
 |---|---|
 | Build | Project |
-| Root project | Root module |
+| Root project | Root module if it builds a product. An aggregator can list modules in `project.yaml`. |
 | Subproject | Module |
 | Convention plugin (plain configuration) | Template (`<name>.module-template.yaml`) |
 | Plugin (custom tasks, codegen) | Local `jvm/amper-plugin` module |
@@ -24,7 +39,9 @@ translation is not definable. Migration is by hand, module by module. For Maven 
 Gradle's `gradle/libs.versions.toml` location still works, but only to ease migration; move the file to the project
 root. Only `[versions]` and `[libraries]` are read — `[plugins]` does not apply and `[bundles]` is not supported.
 
-## Order Of Work
+## Manual migration
+
+Use these steps in a separate working copy when the converter cannot model a build or the user requests a manual port.
 
 1. Install the global Kotlin CLI if needed, then generate the wrappers with
    `kotlin update --create --target-version 0.15.0`. Commit both `kotlin` and `kotlin.bat`.
@@ -33,13 +50,13 @@ root. Only `[versions]` and `[libraries]` are read — `[plugins]` does not appl
 3. Turn every convention plugin into a `<name>.module-template.yaml`. Unconditional `subprojects { ... }`
    configuration becomes one `common.module-template.yaml`; conditional blocks each become their own template. Keeping
    all templates in one `templates/` directory keeps the `//` references short.
-4. Convert remaining custom plugin logic — check for a built-in equivalent first, then decide between dropping it and
-   writing a local plugin.
+4. Check for built-in equivalents to custom plugin logic, then consider [source plugins](ktc-plugins.md) or
+   write a local plugin. Report unsupported behavior.
 5. Write a `module.yaml` per subproject: product type, `apply:` for each template that replaces a convention plugin,
    then the settings and dependencies below.
 6. Move sources to the toolchain layout, or set `layout: maven-like` on JVM modules to leave them where they are.
-7. Verify with `./kotlin build` and `./kotlin test`.
-8. Delete the Gradle wrapper and scripts.
+7. Verify with `./kotlin build` and `./kotlin test`. Compare results and artifacts with the Gradle baseline.
+8. Keep the Gradle wrapper and scripts until the user accepts the migration and requests their removal.
 
 At step 2 the IDE reports errors on every module listed in `project.yaml`; they clear as each `module.yaml` appears.
 
