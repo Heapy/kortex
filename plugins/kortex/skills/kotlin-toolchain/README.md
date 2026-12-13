@@ -15,9 +15,10 @@ covers upgrading an existing project to this release.
 
 ## Installation
 
-For [Gradle migrations](references/gradle-migration.md), install both `kotlin-toolchain` and `gradle-to-ktc`.
-The [converter quickstart](https://github.com/Heapy/gradle-to-ktc#install-the-skills) covers both plugins and
-individual skill installation. The migration skill downloads the CLI and checks the converted build.
+For [Gradle migrations](references/gradle-migration.md), you can also install
+[gradle-to-ktc](https://github.com/Heapy/gradle-to-ktc#install-the-skills). Only an
+[explicit invocation](https://github.com/Heapy/gradle-to-ktc#migrate-a-project) starts that workflow.
+This skill provides KTC configuration guidance independently.
 
 For general KTC work, choose the `kortex` plugin for your host or install this one skill with `npx`.
 

@@ -2,24 +2,24 @@
 
 Kotlin Toolchain `v0.15.0`.
 
-## Start with the Gradle model
+## Choose the migration path
 
-For a trusted checkout, use Heapy's [gradle-to-ktc](https://github.com/Heapy/gradle-to-ktc) skill to generate
-a first pass and compare the builds. The separate [Maven converter](maven-migration.md) handles Maven projects.
+For ordinary Gradle migration questions and edits, use the mappings and [manual steps](#manual-migration)
+below. Heapy's [gradle-to-ktc](https://github.com/Heapy/gradle-to-ktc#migrate-a-project) workflow is **user-invoked
+only**. You can explain how to call it. Never select it, download its CLI or run the converter just because
+the project uses Gradle, a report exists or the user requests a migration. Honor direct requests for standalone
+CLI commands separately. For Maven projects, see the [Maven converter](maven-migration.md).
 
-1. Review the wrapper, settings and build logic before execution. Even a live dry run evaluates Gradle code.
-   If a port already exists, skip to step 3 to preserve manual edits.
-2. Use `gradle-to-ktc` in this session to preview the module plan and convert to an unused sibling directory.
-   The skill downloads and verifies the CLI. Keep the original Gradle tree as a baseline. If the skill is missing,
-   point to the [plugin and npx instructions](https://github.com/Heapy/gradle-to-ktc#install-the-skills).
-   You can also use the standalone CLI or the manual steps below.
-3. Read the output's `.gradle-to-ktc/migration-report.json`
-   and wrapper pin. Check `./kotlin show modules`, trace inherited settings with `./kotlin show settings -m <module>`
-   and use the mappings below to repair the generated files. Use `kotlin.bat` on Windows.
-4. From the Gradle root, use the same launcher to rerun `verify . --out <same-output-directory> --json` after edits.
-   Inspect `.gradle-to-ktc/result.json`. Compare test identities, classpaths and artifacts. Report any differences
-   and unverified targets, custom tasks, generators and publishing steps. A successful KTC build alone cannot
-   establish equivalence.
+## Review a user-invoked conversion
+
+1. Keep the Gradle build as the baseline. Review wrapper and build logic before execution. Even a live dry run
+   evaluates Gradle code.
+2. Read the output's `.gradle-to-ktc/migration-report.json` and wrapper pin. Check `./kotlin show modules`,
+   trace inherited settings with `./kotlin show settings -m <module>` and use the mappings below to repair
+   the generated files. Use `kotlin.bat` on Windows.
+3. Leave verification to the active migration workflow. Review `.gradle-to-ktc/result.json` for test identities,
+   classpaths and artifacts. Report differences and unverified targets, custom tasks, generators and publishing
+   steps. A successful KTC build alone cannot establish equivalence.
 
 ## Concept Mapping
 
@@ -41,7 +41,7 @@ root. Only `[versions]` and `[libraries]` are read — `[plugins]` does not appl
 
 ## Manual migration
 
-Use these steps in a separate working copy when the converter cannot model a build or the user requests a manual port.
+For a requested manual port, use a separate working copy.
 
 1. Install the global Kotlin CLI if needed, then generate the wrappers with
    `kotlin update --create --target-version 0.15.0`. Commit both `kotlin` and `kotlin.bat`.
